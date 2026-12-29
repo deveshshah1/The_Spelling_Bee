@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE BEE 🐝</title>
+<style>
+:root{--bg:#fff6d6;--ink:#1c1810;--y:#ffc21a;--y2:#ffe07a;--g:#1fa855;--r:#e5483b;--p:#7b4dff;--card:#fffdf5;--muted:#6f6650}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(#f1d98a 1.5px,transparent 1.5px);background-size:22px 22px}
+#app{display:grid;grid-template-columns:1fr 340px;height:100vh}
+#main{overflow:auto;padding:18px 28px 36px;display:flex;flex-direction:column}
+#side{background:var(--ink);color:#fff;overflow:auto;padding:18px 12px;border-left:6px solid var(--y)}
+@media (max-width:900px){#app{grid-template-columns:1fr;height:auto}#side{border-left:0;border-top:6px solid var(--y)}}
+
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px}
+.chip{background:var(--ink);color:var(--y);padding:6px 14px;border-radius:999px;font-weight:800}
+.hbtns{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border:2.5px solid var(--ink);background:#fff;border-radius:14px;padding:9px 14px;font-weight:800;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .06s,box-shadow .06s;color:var(--ink)}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hbtns button{padding:6px 10px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.go{background:var(--y)}
+.big{font-size:26px;padding:16px 30px;border-radius:18px}
+kbd{font-family:inherit;font-size:.65em;background:rgba(0,0,0,.08);border-radius:5px;padding:1px 6px;margin-left:6px;opacity:.75;vertical-align:middle}
+.muted{color:var(--muted)}
+
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.progress{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px}
+.speller{font-size:clamp(40px,7vw,84px);font-weight:900;line-height:1.05}
+.twist{background:var(--p);color:#fff;font-weight:900;font-size:28px;padding:8px 22px;border-radius:14px;border:3px solid var(--ink)}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.05)}}
+.wordbox{min-width:360px;padding:14px 24px;border:3px dashed var(--ink);border-radius:16px;background:var(--card);font-size:18px;font-weight:800;color:var(--muted);user-select:none}
+.wordbox .real{display:none;font-size:40px;color:var(--ink);letter-spacing:1px}
+.wordbox.peek{border-style:solid;background:var(--y2)}
+.wordbox.peek .real{display:inline}.wordbox.peek .hid{display:none}
+.info{max-width:760px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 18px;font-size:22px;font-weight:700;text-align:left}
+.info b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+button.on{background:var(--ink);color:var(--y)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.judge{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.judge button{font-size:28px;padding:16px 34px}
+.ok{background:#b9f3cd}.no{background:#ffc3bd}
+.upnext{color:var(--muted);font-weight:700}
+.minor button{font-size:13px;padding:5px 10px;box-shadow:2px 2px 0 var(--ink);background:transparent}
+
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:1100px){.setup{grid-template-columns:1fr}}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px 22px;box-shadow:5px 5px 0 var(--ink)}
+.card h2{margin:0 0 6px}
+#names{width:100%;height:340px;font:600 18px/1.5 inherit;font-family:inherit;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}
+.count{margin-top:8px;font-weight:800}
+.plan li{margin:6px 0;font-size:17px}
+.plan b{background:var(--y2);padding:0 5px;border-radius:5px}
+
+.intro h1{font-size:clamp(44px,6vw,72px);margin:0;line-height:1}
+.bigemoji{font-size:110px;line-height:1}
+.rules{list-style:none;padding:0;margin:0;font-size:24px;font-weight:700}
+.rules li{margin:8px 0}
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}
+.grp{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:800}
+.grp.trio{background:#e9e0ff}
+
+.marks{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.mk{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;min-width:200px}
+.mk .n{font-size:24px;font-weight:900}
+.mk .b{display:flex;gap:8px}
+.sel-ok{background:var(--g)!important;color:#fff}.sel-no{background:var(--r)!important;color:#fff}
+
+.vs{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.pcard{padding:14px 24px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:30px;font-weight:900;min-width:240px;transition:transform .2s}
+.pcard.on{background:var(--y);transform:scale(1.08);box-shadow:5px 5px 0 var(--ink)}
+.pcard small{display:block;font-size:14px;color:var(--muted)}
+.vsx{font-size:30px;font-weight:900}
+.ctx{font-weight:800;font-size:22px;background:#fff;border-radius:12px;padding:8px 16px;border:2.5px solid var(--ink)}
+.ctx.danger{background:#ffe1dd}
+
+.bracket{display:flex;gap:28px;align-items:stretch;overflow:auto;padding:6px 4px 14px;max-width:100%;justify-content:safe center}
+.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:16px;min-width:230px}
+.bcol h3{margin:0;text-align:center;text-transform:uppercase;letter-spacing:1px;font-size:14px;color:var(--muted)}
+.match{background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.match.next{outline:4px solid var(--p);outline-offset:3px}
+.match.champ{padding:16px;font-size:24px;font-weight:900;text-align:center;background:var(--y)}
+.slot{display:flex;gap:8px;padding:9px 12px;font-weight:800;font-size:18px}
+.slot+.slot{border-top:2px dashed #d8cfb5}
+.slot.win{background:var(--y)}.slot.lose{opacity:.4;text-decoration:line-through}.slot.tbd{color:#b3aa90}
+.seed{color:var(--muted);min-width:20px;text-align:right}
+.play{width:calc(100% - 16px);margin:6px 8px 10px;font-size:15px;padding:6px}
+
+.side-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 6px 4px}
+.side-h h2{margin:0;font-size:22px;color:var(--y)}
+.side-sub{margin:0 6px 12px;font-size:12px;color:#bdb39a}
+.row{position:relative;display:grid;grid-template-columns:24px 1fr auto 38px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;margin-bottom:3px;background:rgba(255,255,255,.05);transition:background .2s}
+.row.active{background:var(--y);color:var(--ink)}
+.row.out{opacity:.4}.row.dnq{opacity:.28}.row.champ{background:linear-gradient(90deg,#ffc21a,#ff8a3d);color:var(--ink)}
+.rank{font-weight:900;color:var(--y);text-align:right}.row.active .rank,.row.champ .rank{color:var(--ink)}
+.nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tie{font-size:10px;font-weight:900;background:var(--p);color:#fff;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.chips{display:flex;gap:2px;align-items:center}
+.c{font-style:normal;width:18px;height:18px;border-radius:5px;font-size:11px;display:grid;place-items:center;font-weight:900;color:#fff}
+.c.ok{background:var(--g)}.c.no{background:var(--r)}.c.pend{background:rgba(255,255,255,.12)}
+.row.active .c.pend{background:rgba(0,0,0,.15)}
+.adj{font-size:11px;font-weight:900;color:var(--y);margin-left:3px}
+.tot{font-weight:900;font-size:20px;text-align:right}
+.tools{position:absolute;right:50px;top:50%;transform:translateY(-50%);display:none;gap:3px;background:#3a3327;padding:3px;border-radius:8px}
+.row:hover .tools{display:flex}
+.tools button{padding:1px 7px;font-size:12px;border-width:1.5px;box-shadow:none;border-radius:6px}
+.cut{margin:8px 4px;border-top:2px dashed var(--y);color:var(--y);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;padding-top:3px;text-align:center}
+.seedlist{width:min(640px,100%);display:flex;flex-direction:column;gap:5px}
+.srow{display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 10px;font-weight:800;font-size:20px;text-align:left}
+.srow.tied{background:#efe8ff}.srow.below{opacity:.5}
+.srank{font-weight:900;text-align:right}.stot{color:var(--muted)}
+.sbtns{display:flex;gap:4px}.sbtns button{padding:2px 10px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.sbtns button:disabled{opacity:.15}
+.empty{color:#bdb39a;padding:10px 6px}
+
+.overlay{position:fixed;inset:0;background:rgba(28,24,16,.72);display:grid;place-items:center;z-index:50;animation:fade .15s;padding:20px}
+@keyframes fade{from{opacity:0}}
+.reveal{background:var(--card);border:4px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:28px 40px;max-width:min(980px,94vw);text-align:center;animation:pop .25s ease-out}
+.reveal.good{background:#e6ffef}.reveal.bad{background:#fff0ee}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.r-emoji{font-size:84px;line-height:1}
+.r-title{font-size:44px;font-weight:900;margin:8px 0 4px;line-height:1.1}
+.r-sub{font-size:22px;font-weight:800;color:var(--p)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 10px}
+.tile{width:46px;height:56px;background:var(--y);border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:30px;font-weight:900;text-transform:uppercase;animation:flip .45s backwards}
+.tiles.sm .tile{width:30px;height:38px;font-size:19px;border-width:2px;border-radius:7px}
+.tile.sp{background:transparent;border-color:transparent}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+.r-def{color:var(--muted);font-style:italic;max-width:640px;margin:0 auto}
+.r-lines{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.r-line{background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 16px;font-size:22px;font-weight:900}
+.r-quip{font-weight:800;margin:14px 0 20px;font-size:20px}
+.r-btns{display:flex;gap:12px;justify-content:center}
+
+.modal{background:var(--card);border:4px solid var(--ink);border-radius:20px;padding:22px 26px;width:min(1200px,96vw);max-height:92vh;overflow:auto}
+.modal h2{margin-top:0}
+.voice{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-weight:700}
+.voice select{font:inherit;padding:6px;border-radius:8px;border:2px solid var(--ink);max-width:340px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.tiers h3{margin:0 0 4px;font-size:16px}
+.tiers textarea{width:100%;height:210px;font:12.5px/1.45 ui-monospace,Menlo,monospace;border:2px solid var(--ink);border-radius:10px;padding:8px;white-space:pre;overflow-wrap:normal;overflow:auto}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.conf{position:absolute;top:-50px;font-size:28px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.splash{position:fixed;inset:0;z-index:80;background:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  background-image:radial-gradient(rgba(0,0,0,.08) 2px,transparent 2px);background-size:26px 26px;animation:fade .3s}
+.splash h1{margin:0;font-size:clamp(90px,16vw,220px);font-weight:900;letter-spacing:-4px;line-height:.9;text-align:center}
+.splash h1 span{display:block;font-size:.45em;letter-spacing:0}
+#toast{position:fixed;bottom:22px;left:calc(50% - 170px);transform:translateX(-50%);background:var(--ink);color:var(--y);font-weight:800;padding:10px 18px;border-radius:12px;z-index:70;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+.crown{font-size:140px;line-height:1;animation:wiggle 1.4s infinite}
+.champname{font-size:clamp(50px,8vw,110px);font-weight:900;line-height:1;background:linear-gradient(90deg,#ff8a3d,#ffc21a,#7b4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<div id="app"><main id="main"></main><aside id="side"></aside></div>
+<div id="ov"></div>
+<div id="fx"></div>
+<div id="toast"></div>
+
+<script>
+/* ============================== WORDS ==============================
+   Format per line:  word | definition | sentence
+   (You can edit all of these in-app under "Words & voice".)            */
+const DEFAULT_WORDS = {
+easy: `garden | A piece of ground where flowers or vegetables are grown. | We planted tomatoes in the garden.
+pickle | A cucumber preserved in vinegar or brine. | He ate a pickle the size of his forearm.
+rocket | A vehicle propelled by burning fuel, used to travel into space. | The rocket blasted off at dawn.
+banana | A long curved fruit with yellow skin. | She slipped on a banana peel, like a cartoon.
+pirate | A person who robs ships at sea. | The pirate refused to share his snacks.
+jungle | A dense tropical forest. | The jungle was loud with birds.
+wizard | A person with magical powers. | The wizard forgot his own password.
+pillow | A cushion to rest your head on while sleeping. | The pillow fight got out of hand.
+muffin | A small, cup-shaped baked good. | He hid the last muffin in his backpack.
+trumpet | A brass instrument with a flared bell. | My neighbor practices the trumpet at six in the morning.
+blanket | A large piece of cloth used for warmth. | The dog stole my blanket again.
+dragon | A mythical fire-breathing creature with wings. | The dragon guarded a pile of gold.
+balloon | A thin rubber bag filled with air or gas. | The balloon floated away during the party.
+noodle | A long, thin strip of pasta. | One noodle slid off the fork and onto his shirt.
+hamster | A small rodent often kept as a pet. | The hamster ran on its wheel all night.
+castle | A large fortified building, often home to royalty. | They built a castle out of couch cushions.
+tickle | To lightly touch someone so that they laugh. | Do not tickle someone holding hot soup.
+penguin | A flightless black-and-white seabird. | The penguin waddled across the ice.
+mitten | A glove with one section for the fingers and one for the thumb. | She lost one mitten in the snow.
+yellow | The color of a lemon or the sun. | The bee wore a yellow and black outfit.
+puzzle | A game or problem that tests your cleverness. | The puzzle was missing one corner piece.
+cactus | A spiky desert plant that stores water. | Never hug a cactus.
+waffle | A crisp batter cake with a grid pattern. | He put syrup in every square of the waffle.
+monkey | A primate with a long tail. | A monkey stole her sunglasses at the zoo.
+octopus | A sea animal with eight arms. | The octopus escaped from its tank again.
+sandwich | Two slices of bread with a filling between them. | He ate a sandwich during the movie.
+giraffe | A tall African animal with a very long neck. | The giraffe ate leaves off the top of the tree.
+popcorn | Corn kernels heated until they burst. | The popcorn burned and set off the smoke alarm.
+bubble | A thin ball of liquid filled with air. | She blew a bubble bigger than her face.
+kitten | A young cat. | The kitten attacked my shoelaces.
+pumpkin | A large round orange squash. | They carved a pumpkin that looked like their boss.
+library | A place where books are kept for people to borrow. | He fell asleep in the library.`,
+
+medium: `necessary | Required; needed. | Is it necessary to bring three snacks? Yes.
+rhythm | A strong, regular, repeated pattern of sound or movement. | He clapped completely off rhythm.
+calendar | A chart showing the days, weeks, and months of a year. | Mark the spelling bee on your calendar.
+separate | To move apart; or existing as distinct. | Please separate the red socks from the white ones.
+definitely | Without doubt. | I am definitely not afraid of geese.
+embarrass | To make someone feel awkward or ashamed. | Please do not embarrass me in front of my friends.
+license | An official permit to do or own something. | She finally got her driver's license.
+mischievous | Causing or showing playful trouble. | The mischievous cat knocked the glass off the table.
+occasion | A particular time or event. | A spelling bee is a formal occasion.
+privilege | A special right or advantage. | It is a privilege to lose to you.
+restaurant | A place where meals are bought and eaten. | The restaurant forgot our fries.
+schedule | A plan listing times for events. | My schedule is mostly naps.
+tomorrow | The day after today. | I will start the diet tomorrow.
+vacuum | A space empty of matter; or a cleaning machine. | The cat fears the vacuum.
+weird | Strange; unusual. | That was a weird dream about llamas.
+broccoli | A green vegetable with tree-like heads. | He hid the broccoli under his napkin.
+pharaoh | A ruler of ancient Egypt. | The pharaoh was buried with his treasures.
+squirrel | A bushy-tailed rodent that lives in trees. | A squirrel stole my sandwich.
+receipt | A written statement that something was paid for. | Keep the receipt in case it explodes.
+cemetery | A place where the dead are buried. | They walked past the cemetery at midnight.
+conscience | The inner sense of right and wrong. | His conscience told him to return the pen.
+guarantee | A formal promise that something will happen. | I guarantee you will misspell this word.
+handkerchief | A small square of cloth for wiping the nose. | He waved a handkerchief to surrender.
+jewelry | Decorative items like rings and necklaces. | She wore all her jewelry at once.
+leisure | Free time away from work. | He spends his leisure time napping.
+millennium | A period of one thousand years. | That joke is a millennium old.
+neighbor | A person living next door or nearby. | Our neighbor owns forty-one garden gnomes.
+parallel | Side by side and always the same distance apart. | The train tracks run parallel.
+questionnaire | A set of written questions used to gather information. | Fill out the questionnaire about your snack preferences.
+recommend | To suggest as good or suitable. | I recommend the nachos.
+silhouette | The dark outline of something against a lighter background. | We saw his silhouette in the window.
+tongue | The muscular organ in the mouth used for tasting and speaking. | He burned his tongue on the pizza.
+unnecessary | Not needed. | That dramatic gasp was unnecessary.
+cinnamon | A sweet-smelling spice made from tree bark. | She put cinnamon on everything.
+tournament | A series of contests between competitors. | Welcome to the spelling tournament.
+acquire | To obtain or gain possession of. | He hopes to acquire a pet raccoon.
+benefit | An advantage or helpful result. | One benefit of losing is snacks.
+fluorescent | Glowing brightly; giving off light when exposed to radiation. | The fluorescent lights buzzed overhead.
+accommodate | To provide space for; to fit in. | The couch can accommodate three people and a dog.
+colonel | A senior military officer rank. | The colonel saluted the troops.
+committee | A group of people chosen to do a specific job. | The committee met for three hours and decided nothing.
+exaggerate | To make something seem bigger or more extreme than it is. | I have told you a million times not to exaggerate.
+fascinate | To strongly attract the interest of. | Magnets fascinate toddlers and physicists equally.
+gorgeous | Very beautiful. | The sunset was gorgeous.
+humorous | Funny; causing laughter. | His humorous speech got exactly one laugh.
+immediately | At once; without delay. | Please return my charger immediately.
+knowledge | Information and understanding gained through learning. | His knowledge of snacks is unmatched.
+maintenance | The work of keeping something in good condition. | The elevator is under maintenance again.
+noticeable | Easy to see or notice. | There was a noticeable lack of pizza left.
+occurrence | Something that happens; an event. | Losing my keys is a daily occurrence.
+possession | Something that you own. | His most prized possession is a signed spatula.
+rhyme | A word with the same ending sound as another. | Nothing rhymes with orange.
+sergeant | A rank of officer in the army or police. | The sergeant yelled at the recruits.
+thorough | Complete and careful in every detail. | She gave the kitchen a thorough cleaning.`,
+
+med: `borborygmus | A rumbling or gurgling noise made by gas moving through the intestines. | His borborygmus was louder than the lecture.
+sphygmomanometer | An instrument for measuring blood pressure. | One look at the hospital bill and his sphygmomanometer reading went through the roof.
+esophagogastroduodenoscopy | A procedure that looks at the esophagus, stomach, and duodenum with a camera. | Nobody wants an esophagogastroduodenoscopy for their birthday.
+pheochromocytoma | A rare adrenal gland tumor that releases stress hormones. | On rounds, the answer is never pheochromocytoma. Until it is.
+diaphoresis | Heavy sweating. | Getting grilled by the attending caused instant diaphoresis.
+syncope | Fainting; a temporary loss of consciousness. | The med student had a syncope episode at his first surgery.
+rhabdomyolysis | The breakdown of damaged muscle tissue. | Leg day turned into rhabdomyolysis.
+pneumothorax | Air between the lung and chest wall, causing the lung to collapse. | She diagnosed the pneumothorax faster than she found her coffee.
+ophthalmology | The branch of medicine dealing with the eyes. | Everyone misspells ophthalmology, even ophthalmologists.
+dysdiadochokinesia | Difficulty performing rapid alternating movements. | After four espressos, his dysdiadochokinesia test was inconclusive.
+cholecystectomy | Surgical removal of the gallbladder. | She did a cholecystectomy before lunch and still complained about traffic.
+choledocholithiasis | A gallstone stuck in the common bile duct. | Choledocholithiasis is fun to say and not fun to have.
+eosinophil | A white blood cell involved in allergies and parasitic infections. | The eosinophil count was up, and so was everyone's anxiety.
+defibrillator | A device that shocks the heart back into a normal rhythm. | Please do not use the defibrillator to wake up the intern.
+sternocleidomastoid | A large neck muscle that turns and tilts the head. | Shaking your head at the med student works the sternocleidomastoid.
+pruritus | Severe itching of the skin. | The wool sweater gave him pruritus by noon.
+idiopathic | Of unknown cause. | Idiopathic is the fancy way of saying the doctors have no idea.
+iatrogenic | Caused by medical treatment or by a doctor. | Anxiety from reading your own chart is iatrogenic.
+dyspnea | Difficult or labored breathing. | Taking the stairs to the fourth floor gave him dyspnea.
+erythrocyte | A red blood cell. | The erythrocyte had a very long commute.
+acetaminophen | A common pain reliever and fever reducer. | According to every urgent care, the answer is acetaminophen.
+asystole | No electrical activity in the heart; a flatline. | On TV they shock asystole. In real life, they don't.
+pneumonia | A lung infection causing inflammation. | He caught pneumonia after the polar plunge.
+hemorrhage | An escape of blood from a ruptured blood vessel. | The patient had a small hemorrhage.
+hepatosplenomegaly | Enlargement of both the liver and the spleen. | The intern said hepatosplenomegaly three times just to sound smart.
+thrombocytopenia | An abnormally low number of platelets in the blood. | His thrombocytopenia meant no contact sports, including Black Friday shopping.
+anaphylaxis | A severe, life-threatening allergic reaction. | One bite of the shrimp and it was anaphylaxis, so the party moved to the ER.
+appendectomy | Surgical removal of the appendix. | He brags about his appendectomy scar at every party.
+tachycardia | An abnormally fast heart rate. | Seeing her crush gave him tachycardia.
+bradycardia | An abnormally slow heart rate. | The marathon runner's bradycardia terrified the new intern.
+hemoglobin | The protein in red blood cells that carries oxygen. | Her hemoglobin was low, so she ordered a whole steak.
+cirrhosis | Scarring of the liver from long-term damage. | The lecture on cirrhosis made everyone rethink happy hour.
+gastroenteritis | Inflammation of the stomach and intestines, usually from an infection. | The buffet gave half the wedding gastroenteritis.
+arrhythmia | An irregular heartbeat. | The intern's dancing had a severe arrhythmia.`,
+
+hard: `chrysanthemum | A flower with many petals, often grown in autumn. | She gave her grandmother a chrysanthemum.
+onomatopoeia | A word that imitates the sound it describes. | Buzz is an example of onomatopoeia.
+bougainvillea | A tropical climbing plant with bright, papery flowers. | Bougainvillea covered the garden wall.
+connoisseur | An expert judge in matters of taste. | He is a connoisseur of gas station sushi.
+dachshund | A small dog breed with a long body and short legs. | The dachshund wore a tiny sweater.
+fuchsia | A vivid purplish-red color; also a flowering shrub. | She painted her room fuchsia.
+kaleidoscope | A tube of mirrors and colored pieces that make changing patterns. | The kaleidoscope made her dizzy.
+rendezvous | A meeting at an agreed time and place. | Our rendezvous point is the snack table.
+conscientious | Wishing to do what is right; careful and thorough. | She is a conscientious scorekeeper.
+entrepreneur | A person who starts and runs a business. | The entrepreneur sold lemonade at a profit.
+liaison | A person who connects groups; or a close working relationship. | She served as the liaison between the two teams.
+bureaucracy | A system of government with many complicated rules and officials. | The bureaucracy required seven forms.
+dilemma | A situation requiring a difficult choice. | Pizza or tacos: a true dilemma.
+ecstasy | A feeling of overwhelming happiness. | He screamed in ecstasy when he won.
+gauge | An instrument for measuring; or to estimate. | The fuel gauge says empty.
+idiosyncrasy | A peculiar habit or way of behaving. | His idiosyncrasy is eating pizza crust first.
+labyrinth | A complicated maze. | The parking garage is a labyrinth.
+maneuver | A skillful movement or plan. | He pulled off a risky parking maneuver.
+nauseous | Feeling sick to the stomach. | The roller coaster made him nauseous.
+psychology | The scientific study of the mind and behavior. | She studied psychology in college.
+surveillance | Close observation, especially of a suspect. | The cat is under constant surveillance.
+vacillate | To waver between different opinions or actions. | He vacillated between pizza and tacos for an hour.
+mnemonic | Something, like a rhyme, that helps you remember. | She used a mnemonic to remember the planets.
+rhinoceros | A large, thick-skinned animal with horns on its snout. | The rhinoceros charged at the jeep.
+sacrilegious | Disrespectful toward something sacred. | Putting pineapple on pizza is sacrilegious to some.
+quinoa | A grain-like seed from South America. | She brought a quinoa salad to the party.
+camouflage | Disguise that helps something blend into its surroundings. | The chameleon's camouflage fooled everyone.
+reminiscence | A story about a remembered past event. | Grandpa's reminiscence went on for an hour.
+acquiesce | To accept something reluctantly but without protest. | She finally acquiesced and let him pick the movie.
+bourgeois | Relating to the middle class, often implying materialism. | He called the fancy brunch bourgeois.
+playwright | A person who writes plays. | The playwright hid in the back row on opening night.
+apocalypse | A catastrophic event; the end of the world. | Running out of coffee at work felt like the apocalypse.
+cacophony | A harsh, jarring mix of sounds. | The kindergarten band was a total cacophony.
+epitome | A perfect example of something. | He is the epitome of a couch potato.
+hierarchy | A system where people or things are ranked one above another. | The snack hierarchy puts chips above celery.
+juxtaposition | Placing two things side by side for contrast. | The juxtaposition of a tuxedo and flip-flops was bold.
+meringue | A light dessert made from whipped egg whites and sugar. | The meringue collapsed the moment we looked at it.
+parliament | A group of lawmakers; also, a group of owls. | A parliament of owls stared at us from the tree.
+reconnaissance | Observation of an area to gather information. | He did reconnaissance on the snack table before arriving.
+renaissance | A revival of art and learning; a rebirth. | His mustache is having a renaissance.
+sauerkraut | Finely cut cabbage that has been fermented. | He put sauerkraut on everything, including cereal.
+souvenir | Something kept as a reminder of a place or event. | She brought back a souvenir keychain from every airport.
+tyranny | Cruel and unfair use of power. | The group chat admin ruled with tyranny.
+vengeance | Punishment inflicted in return for a wrong. | He sought vengeance for the stolen fries.
+zucchini | A green summer squash. | The garden produced way too much zucchini.`,
+
+brutal: `mayonnaise | A thick, creamy sauce made of egg yolks and oil. | He put way too much mayonnaise on his sandwich.
+acquaintance | A person you know slightly, but not a close friend. | She's more of an acquaintance than a friend.
+miscellaneous | Made up of various different kinds of things. | The junk drawer is full of miscellaneous cables.
+unanimous | Fully agreed on by everyone involved. | The vote for pizza was unanimous.
+aficionado | A person who is very knowledgeable and enthusiastic about something. | He's a karaoke aficionado.
+potpourri | A mixture of dried petals and spices kept for its scent; or a random mix. | The bathroom smelled like potpourri.
+croissant | A flaky, crescent-shaped pastry. | She ate a croissant on the way to work.
+cauliflower | A vegetable with a dense white head of flower buds. | He tried to pass off cauliflower rice as real rice.
+archipelago | A group of islands. | They went sailing around the archipelago.
+catastrophe | A sudden event causing great damage or suffering. | Burning the turkey was a total catastrophe.
+exhilarate | To make someone feel very happy and excited. | The roller coaster will exhilarate you.
+haphazard | Lacking any obvious order or plan. | His packing method was haphazard at best.
+hygiene | Practices that keep you clean and healthy. | Dental hygiene is very important.
+jeopardy | Danger of loss, harm, or failure. | His job was in jeopardy after the email.
+lieutenant | A junior officer in the military or police. | The lieutenant gave the order.
+mortgage | A loan used to buy a house. | They finally paid off their mortgage.
+plagiarism | Copying someone else's work and passing it off as your own. | The essay was flagged for plagiarism.
+pomegranate | A round red fruit full of juicy seeds. | Pomegranate juice stained her shirt.
+precocious | Showing abilities earlier than usual for one's age. | The precocious toddler could already read.
+saxophone | A brass wind instrument with a curved shape. | He played the saxophone at the wedding.
+sovereign | A supreme ruler; or self-governing. | The country declared itself sovereign.
+symmetry | Exact likeness of parts on opposite sides. | Her face has perfect symmetry.
+tsunami | A huge ocean wave caused by an earthquake. | The tsunami warning cleared the beach.
+yacht | A large boat used for pleasure or racing. | He dreams of owning a yacht.
+zealous | Showing great energy or passion for a cause. | She was a zealous fan of the team.
+anonymous | Not identified by name. | The donation was anonymous.
+artichoke | A vegetable with thick, overlapping leaves. | She ordered the spinach artichoke dip.
+caricature | A drawing that exaggerates someone's features for comic effect. | The street artist drew a caricature of him.
+chandelier | A decorative hanging light with many branches. | The chandelier sparkled over the dining table.
+charismatic | Having a charm that inspires others. | The charismatic host kept everyone laughing.
+colloquial | Used in ordinary, informal conversation. | "Gonna" is a colloquial word.
+convalescence | The time spent recovering from an illness. | His convalescence took six weeks.
+debacle | A sudden and embarrassing failure. | The group project was a debacle.
+deodorant | A product applied to the body to prevent odor. | He forgot his deodorant on the trip.
+diphtheria | A serious bacterial infection of the throat. | Kids get vaccinated against diphtheria.
+eczema | A skin condition causing itchy, red patches. | Her eczema flares up in winter.
+epiphany | A sudden moment of insight or understanding. | He had an epiphany in the shower.
+facetious | Treating serious issues with inappropriate humor. | Stop being facetious and help me.
+guacamole | A dip made of mashed avocado. | Guacamole costs extra.
+gnocchi | Small Italian dumplings, often made from potato. | She made gnocchi from scratch.
+hallelujah | An expression of praise or joy. | Hallelujah, the pizza is here!
+harass | To repeatedly bother or pressure someone. | Please don't harass the waiter.
+hypocrisy | Claiming beliefs you don't actually follow. | Telling us to eat healthy while eating fries is hypocrisy.
+isosceles | A triangle with two equal sides. | Draw an isosceles triangle.
+karaoke | Singing along to recorded music, often badly. | Karaoke night got out of hand.
+magnanimous | Very generous or forgiving. | She was magnanimous in victory.
+marshmallow | A soft, spongy candy often toasted over a fire. | His marshmallow caught on fire.
+minuscule | Extremely small. | The portion size was minuscule.
+moccasin | A soft leather shoe. | He wore moccasins around the house.
+mozzarella | A soft white Italian cheese. | The pizza had extra mozzarella.
+perseverance | Continued effort despite difficulty. | Finishing the marathon took perseverance.
+phenomenon | A remarkable fact or event that can be observed. | The northern lights are a natural phenomenon.
+pistachio | A green nut, also a popular ice cream flavor. | She ordered pistachio gelato.
+prerogative | A right or privilege that belongs to someone. | It's the birthday girl's prerogative to pick the restaurant.
+reservoir | A large natural or artificial lake used to store water. | The reservoir is low this summer.
+resuscitate | To revive someone from unconsciousness. | They tried to resuscitate the houseplant.
+sciatica | Pain running along the sciatic nerve down the leg. | His sciatica acts up after long flights.
+spaghetti | Long, thin strings of pasta. | The spaghetti was perfectly al dente.
+threshold | The starting point; or the strip of wood under a door. | He carried her over the threshold.
+pharmaceutical | Relating to medicinal drugs. | She works for a pharmaceutical company.`,
+
+giant: `floccinaucinihilipilification | The act of estimating something as worthless. | His floccinaucinihilipilification of my cooking hurt.
+antidisestablishmentarianism | Opposition to withdrawing state support from an established church. | Antidisestablishmentarianism was a hot debate in nineteenth-century Britain.
+pneumonoultramicroscopicsilicovolcanoconiosis | A lung disease caused by inhaling very fine silica dust. | The miner was diagnosed with pneumonoultramicroscopicsilicovolcanoconiosis.
+supercalifragilisticexpialidocious | Extraordinarily good; wonderful. | The final round was supercalifragilisticexpialidocious.
+hippopotomonstrosesquippedaliophobia | Fear of long words. | Ironically, hippopotomonstrosesquippedaliophobia is a very long word.
+eleemosynary | Relating to charity. | The eleemosynary foundation funded the school.
+otorhinolaryngologist | A doctor specializing in the ear, nose, and throat. | The otorhinolaryngologist checked his sinuses.
+incomprehensibilities | Things that cannot be understood. | The tax code is full of incomprehensibilities.
+uncopyrightable | Not able to be copyrighted. | A single word is uncopyrightable.
+honorificabilitudinitatibus | The state of being able to achieve honors, a word Shakespeare used. | Shakespeare used honorificabilitudinitatibus in Love's Labour's Lost.
+pseudopseudohypoparathyroidism | An inherited disorder that looks like a hormone condition but has normal hormone and calcium levels. | Pseudopseudohypoparathyroidism is a real diagnosis, somehow.
+spectrophotofluorometrically | By means of an instrument that measures the light given off by substances. | The samples were analyzed spectrophotofluorometrically.
+electroencephalograph | A machine that records the electrical activity of the brain. | The electroencephalograph showed he was thinking about lunch.
+counterrevolutionaries | People who oppose a revolution. | The counterrevolutionaries met in secret.
+deinstitutionalization | Moving people out of institutions and into the community. | Deinstitutionalization changed mental health care.
+psychoneuroimmunology | The study of how the mind, nerves, and immune system interact. | Psychoneuroimmunology explains why stress makes you sick.
+weltschmerz | Sadness about the gap between the world as it is and as it should be. | Sunday evenings bring on weltschmerz.`,
+
+final: `bureau | An office or agency; also a chest of drawers. | She filed a complaint with the travel bureau.
+cappuccino | Espresso topped with steamed, frothy milk. | He ordered a cappuccino with extra foam.
+champagne | A sparkling white wine from France. | They popped the champagne at midnight.
+mediterranean | Relating to the sea between Europe and Africa, or the lands around it. | They booked a Mediterranean cruise.
+rheumatism | A disease causing pain and stiffness in joints and muscles. | Grandpa blames the weather on his rheumatism.
+pseudonym | A fake name used by an author. | She wrote the novel under a pseudonym.
+carburetor | A part of an engine that mixes air and fuel. | The mechanic cleaned the carburetor.
+indict | To formally charge someone with a crime. | The jury voted to indict him.
+logarithm | The power to which a number must be raised to get another number. | Nobody at the party remembered how a logarithm works.
+memento | An object kept as a reminder of a person or event. | She kept the ticket stub as a memento.
+pastime | An activity done for fun in your spare time. | Complaining is his favorite pastime.
+raspberry | A soft red berry; or a rude noise made with the tongue. | The baby blew a raspberry at the doctor.
+tortoise | A slow-moving land reptile with a hard shell. | The tortoise won the race.
+apparatus | Equipment designed for a particular use. | The lab apparatus was held together with tape.
+bouquet | A bunch of flowers; or the scent of a wine. | She caught the bouquet at the wedding.
+conscious | Awake and aware of one's surroundings. | He was barely conscious before his coffee.
+diarrhea | Frequent, loose, watery bowel movements. | The gas station burrito caused diarrhea.
+gazebo | A small open-sided structure in a garden or park. | They took photos in the gazebo.
+inoculate | To give someone a vaccine. | The nurse will inoculate the kids today.
+leprechaun | A mischievous elf from Irish folklore. | He dressed as a leprechaun for the parade.
+occasionally | Now and then; not often. | He occasionally remembers to text back.
+pageant | A public show or competition, often with costumes. | She won the town beauty pageant.
+questionable | Doubtful; open to question. | His fashion choices are questionable.
+rehearsal | A practice performance before the real one. | The wedding rehearsal ran late.
+scissors | A cutting tool with two crossing blades. | Never run with scissors.
+tambourine | A small hand drum with jingling metal discs. | She shook the tambourine off-beat.
+vacuous | Showing a lack of thought or intelligence. | He gave a vacuous answer to the question.
+espionage | The practice of spying to gain secret information. | The movie is full of espionage and car chases.
+sapphire | A precious blue gemstone. | Her ring had a sapphire in it.`
+};
+const TIER_NAMES = {easy:'Easy (Round 1)', medium:'Medium (Rounds 2 & 3)', med:'Med school (Round 4 pick)', hard:'Hard (Rounds 4 & 5)', brutal:'Bracket', giant:'Final: first 3 pairs (giant words)', final:'Final: after that'};
+const FALLBACK = {easy:['medium','hard'], medium:['hard','easy'], med:['hard','brutal'], hard:['brutal','medium'], brutal:['final','hard'], giant:['final','brutal'], final:['brutal','hard']};
+
+const ROUNDS = [
+  {name:'Warm-Up', tier:'easy', pts:1, emoji:'🌱', rules:['<b>1 point</b> per correct word']},
+  {name:'Getting Serious', tier:'medium', pts:2, emoji:'🧐', rules:['<b>2 points</b> per correct word']},
+  {name:'Backwards Day', tier:'medium', pts:3, emoji:'🔄', backwards:true, special:true, rules:['Spell it <b>BACKWARDS</b>','<b>3 points</b>']},
+  {name:'The Hard Stuff', tier:'hard', pts:4, emoji:'🔥', choice:true, rules:['Pick: 🩺 <b>med school</b> or 📚 <b>normal hard</b> word','<b>4 points</b> per correct word']},
+  {name:'Last Chance', tier:'hard', pts:5, emoji:'🏁', rules:['<b>5 points</b> per correct word']},
+];
+
+const GOOD = ['Flawless. Disgusting.','The crowd goes mild.','Dictionary who?','Someone check them for a hidden phone.','Clean. Surgical. Annoying.','Webster just shed a single tear.','Okay, show-off.','Spelled it like they were paid to.'];
+const BAD = ['Respectfully: no.','The dictionary has filed a restraining order.','Bold choice. Wrong, but bold.','That was A spelling. Not THE spelling.','We will pretend that did not happen. (We will not.)','Somewhere, an English teacher felt a disturbance.','Autocorrect could never save you.','Spelled with confidence. Only confidence.'];
+const BETRAY = ['Friendship is a construct.','Your partner thanks you for your sacrifice.','Ruthless. Beautiful.','5 points and zero remorse.'];
+const WHOLESOME = ['Teamwork makes the dream work (for 3 points).','Aww. Boring, but aww.','Shared glory. How nauseatingly sweet.'];
+const DOUBLE_FAIL = ['A shared failure is still a failure.','Together, you are nothing.','The word won. The word always wins.'];
+
+/* ============================== STATE ============================== */
+const KEY = 'chaos-bee-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+function fresh(keep) {
+  return {
+    phase:'setup', playersText: keep?.playersText ?? '', wordsText: keep?.wordsText ?? {...DEFAULT_WORDS},
+    settings: keep?.settings ?? {voice:'', rate:0.9},
+    players:[], used:{}, round:0, queue:[], turn:0, cur:null, groups:[], gi:0, marks:{},
+    bracket:null, match:null, reveal:null,
+  };
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+let S = load() || fresh();
+S.wordsText = {...DEFAULT_WORDS, ...S.wordsText};
+let H = [];                         // undo stack (in memory)
+const ui = {modal:null, peek:false, def:false, sent:false, key:'', splash: S.phase === 'setup' ? 'title' : null};
+
+function commit(fn) { H.push(JSON.stringify(S)); if (H.length > 200) H.shift(); fn(); save(); render(); }
+function undo() {
+  if (!H.length) return toast('Nothing to undo');
+  S = JSON.parse(H.pop()); save(); speechSynthesis.cancel(); render(); toast('Undone ↩︎');
+}
+
+const P = id => S.players.find(p => p.id === id);
+const total = p => p.sc.reduce((a, v) => a + (v || 0), 0) + (p.adj || 0);
+const seeded = () => [...S.players].sort((a, b) => total(b) - total(a) || a.tb - b.tb);
+const bracketSize = n => n >= 8 ? 8 : n >= 4 ? 4 : 2;
+const names = ids => { const n = ids.map(id => P(id).name); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n.at(-1) : n[0]; };
+
+/* ============================== WORDS ============================== */
+const wordsOf = tier => (S.wordsText[tier] || '').split('\n').map(l => {
+  const [w, d = '', s = ''] = l.split('|').map(x => x.trim());
+  return w ? {w, d, s} : null;
+}).filter(Boolean);
+
+function draw(tier) {
+  for (const t of [tier, ...FALLBACK[tier]]) {
+    const used = S.used[t] ||= [], usedAll = new Set(Object.values(S.used).flat());
+    const avail = wordsOf(t).filter(x => !usedAll.has(x.w.toLowerCase()));
+    if (avail.length) {
+      const x = pick(avail); used.push(x.w.toLowerCase());
+      if (t !== tier) toast(`Out of ${TIER_NAMES[tier]} words, borrowing from ${TIER_NAMES[t]}`);
+      return {...x, tier};
+    }
+  }
+  S.used[tier] = [];
+  const all = wordsOf(tier);
+  if (!all.length) return {w:'(no words)', d:'', s:'', tier};
+  toast('Out of words, recycling!');
+  const x = pick(all); S.used[tier].push(x.w.toLowerCase()); return {...x, tier};
+}
+
+/* ============================== SPEECH ============================== */
+let voices = [];
+function loadVoices() {
+  voices = ('speechSynthesis' in window) ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : [];
+  const sel = $('#voiceSel'); if (sel) sel.innerHTML = voiceOptions();
+}
+if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+function speak(text, rate) {
+  if (!('speechSynthesis' in window)) return toast('This browser cannot talk 😶');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = voices.find(v => v.voiceURI === S.settings.voice); if (v) u.voice = v;
+  u.rate = rate ?? S.settings.rate;
+  speechSynthesis.speak(u);
+}
+const sayWord = rate => S.cur && speak(S.cur.w, rate);
+const defText = () => S.cur?.d || 'No definition. Vibes only.';
+const sentText = () => S.cur?.s || `No sentence. Here is one: please spell ${S.cur?.w}.`;
+function sayDef() { if (!S.cur) return; ui.def = !ui.def; if (ui.def) speak('Definition: ' + defText()); render(); }
+function saySentence() { if (!S.cur) return; ui.sent = !ui.sent; if (ui.sent) speak(sentText()); render(); }
+function spellOut() {
+  const w = S.reveal?.word?.w; if (!w) return;
+  speak(w + '. ' + w.split('').filter(c => /[a-z]/i.test(c)).map(c => c.toUpperCase()).join(', ') + '. ' + w, 0.85);
+}
+function speakerIds() {
+  if (S.phase === 'turn') return [S.queue[S.turn]];
+  if (S.phase === 'pair') return S.groups[S.gi] || [];
+  if (S.phase === 'match' && S.match) return [matchSpeller()];
+  return [];
+}
+function announce() {}   // nothing is spoken automatically; the host presses Say it / Slowly
+
+/* ============================== SOUND + FX ============================== */
+let ac;
+function tone(f, t0, dur, type = 'triangle', vol = 0.2, f2) {
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + t0, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.linearRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.05);
+  } catch {}
+}
+const sfx = {
+  good() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.22)); },
+  bad() { [[392, 370], [370, 349], [349, 330]].forEach(([a, b], i) => tone(a, i * 0.38, 0.34, 'sawtooth', 0.07, b)); tone(330, 1.14, 0.9, 'sawtooth', 0.07, 300); },
+  fanfare() { [[523, 0], [523, .15], [523, .3], [659, .45], [784, .75], [659, 1.0], [784, 1.15], [1047, 1.35]].forEach(([f, t]) => tone(f, t, t > 1.3 ? 0.9 : 0.25, 'square', 0.08)); },
+  betray() { tone(200, 0, 0.5, 'sawtooth', 0.08, 80); [880, 740, 988].forEach((f, i) => tone(f, 0.45 + i * 0.12, 0.2, 'square', 0.06)); },
+};
+function confetti(n = 60, set = ['🐝', '🎉', '✨', '🍯', '⭐', '🌼']) {
+  const fx = $('#fx');
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('span'); e.className = 'conf'; e.textContent = pick(set);
+    e.style.left = Math.random() * 100 + 'vw'; e.style.fontSize = 18 + Math.random() * 26 + 'px';
+    e.style.animationDuration = 2 + Math.random() * 2.5 + 's'; e.style.animationDelay = Math.random() * 0.8 + 's';
+    fx.appendChild(e); setTimeout(() => e.remove(), 6000);
+  }
+}
+function playFx(kind) {
+  if (kind === 'champ') confetti(320, ['👑', '🏆', '🐝', '🎉', '✨', '🍯']);
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ============================== GAME FLOW ============================== */
+function startGame() {
+  const list = [...new Set(S.playersText.split('\n').map(s => s.trim()).filter(Boolean))];
+  if (list.length < 2) return toast('Need at least 2 players');
+  commit(() => {
+    S.players = list.map((name, i) => ({id: i + 1, name, sc: [null, null, null, null, null], adj: 0, tb: i}));
+    S.used = {}; S.bracket = null; S.match = null;
+    goIntro(1);
+  });
+}
+function makeGroups() {
+  const ids = shuffle(S.players.map(p => p.id)); const g = [];
+  for (let i = 0; i + 1 < ids.length; i += 2) g.push([ids[i], ids[i + 1]]);
+  if (ids.length % 2) { if (g.length) g[g.length - 1].push(ids.at(-1)); else g.push([ids.at(-1)]); }
+  return g;
+}
+function goIntro(n) { S.round = n; S.phase = 'intro'; S.reveal = null; if (ROUNDS[n - 1].partner) S.groups = makeGroups(); }
+function nextIntro() { commit(() => goIntro(S.round + 1)); }
+function reshuffle() { commit(() => S.groups = makeGroups()); }
+function startRound() {
+  commit(() => {
+    const R = ROUNDS[S.round - 1];
+    if (R.partner) { S.gi = 0; S.marks = {}; S.phase = 'pair'; }
+    else { S.queue = shuffle(S.players.map(p => p.id)); S.turn = 0; S.phase = 'turn'; }
+    S.cur = R.choice && !R.partner ? null : draw(R.tier);
+  });
+  announce();
+}
+function choose(tier) {
+  if (S.phase !== 'turn' || S.cur || S.reveal) return;
+  commit(() => { S.cur = draw(tier); });
+  announce();
+}
+function newWord() {
+  if (!S.cur) return;
+  commit(() => { S.cur = draw(S.cur.tier); });
+  announce();
+}
+function skipPlayer() {
+  if (S.queue.length - S.turn < 2) return toast('They are the last one. No escape.');
+  commit(() => { const id = S.queue.splice(S.turn, 1)[0]; S.queue.push(id); if (ROUNDS[S.round - 1].choice) S.cur = null; });
+  toast('Moved to the end of the line'); announce();
+}
+function judge(ok) { if (S.phase === 'turn') judgeTurn(ok); else if (S.phase === 'match') judgeMatch(ok); }
+
+function judgeTurn(ok) {
+  if (S.phase !== 'turn' || S.reveal || !S.cur) return;
+  commit(() => {
+    const R = ROUNDS[S.round - 1], p = P(S.queue[S.turn]), pts = ok ? R.pts : 0;
+    p.sc[S.round - 1] = pts;
+    S.reveal = {ok, fx: ok ? 'good' : 'bad', word: S.cur, emoji: ok ? '✅' : '❌',
+      title: ok ? `${p.name} +${pts}` : `${p.name}: nope`, quip: pick(ok ? GOOD : BAD)};
+    S.turn++;
+    if (S.turn >= S.queue.length) { S.phase = 'roundEnd'; S.cur = null; } else S.cur = R.choice ? null : draw(R.tier);
+  });
+  playFx(S.reveal.fx);
+}
+
+function mark(id, ok) { commit(() => { S.marks[id] = ok; }); }
+function revealPair() {
+  const g = S.groups[S.gi];
+  if (!g.every(id => id in S.marks)) return toast('Mark everyone ✅ or ❌ first');
+  commit(() => {
+    const k = g.filter(id => S.marks[id]).length;
+    const lines = g.map(id => { const ok = S.marks[id], pts = !ok ? 0 : k === 1 ? 5 : 3; P(id).sc[4] = pts; return {name: P(id).name, ok, pts}; });
+    let title, quip, fx, emoji;
+    if (k === 0) { title = 'Nobody got it.'; quip = pick(DOUBLE_FAIL); fx = 'bad'; emoji = '🫠'; }
+    else if (k === 1 && g.length > 1) { title = `BETRAYAL! ${lines.find(l => l.ok).name} takes 5`; quip = pick(BETRAY); fx = 'betray'; emoji = '😈'; }
+    else { title = k === g.length ? 'Wholesome. 3 each.' : 'Mostly wholesome.'; quip = pick(WHOLESOME); fx = 'good'; emoji = '🤝'; }
+    S.reveal = {ok: k > 0, fx, word: S.cur, emoji, title, quip, lines};
+    S.gi++; S.marks = {};
+    if (S.gi >= S.groups.length) { S.phase = 'roundEnd'; S.cur = null; } else S.cur = draw('hard');
+  });
+  playFx(S.reveal.fx);
+}
+
+function closeReveal() {
+  if (!S.reveal) return;
+  S.reveal = null; save(); render(); announce();
+}
+
+/* ---------- tiebreak + adjustments ---------- */
+function moveTie(id, dir) {
+  const list = seeded(), i = list.findIndex(p => p.id === id), j = i + dir;
+  if (j < 0 || j >= list.length || total(list[i]) !== total(list[j])) return;
+  commit(() => { const a = P(list[i].id), b = P(list[j].id); [a.tb, b.tb] = [b.tb, a.tb]; });
+}
+function adjust(id, d) { commit(() => { P(id).adj = (P(id).adj || 0) + d; }); }
+
+/* ---------- bracket ---------- */
+function buildBracket() {
+  commit(() => {
+    const ids = seeded().map(p => p.id), size = bracketSize(ids.length), top = ids.slice(0, size);
+    const pairs = size === 8 ? [[0, 7], [3, 4], [2, 5], [1, 6]] : size === 4 ? [[0, 3], [1, 2]] : [[0, 1]];
+    const rounds = [pairs.map(([i, j]) => ({a: top[i], b: top[j], w: null}))];
+    for (let m = pairs.length; m > 1;) { m /= 2; rounds.push(Array.from({length: m}, () => ({a: null, b: null, w: null}))); }
+    S.bracket = {size, seed: Object.fromEntries(top.map((id, i) => [id, i + 1])), rounds, champ: null};
+    S.phase = 'bracket';
+  });
+}
+const GIANT_PAIRS = 3;   // the final opens with this many pairs of giant words, then switches to the regular final list
+const matchTier = () => S.match.r !== S.bracket.rounds.length - 1 ? 'brutal' : S.match.pair <= GIANT_PAIRS ? 'giant' : 'final';
+function matchOrder() {
+  const M = S.bracket.rounds[S.match.r][S.match.m], sd = S.bracket.seed;
+  const [hi, lo] = sd[M.a] < sd[M.b] ? [M.a, M.b] : [M.b, M.a];
+  return S.match.pair % 2 ? [hi, lo] : [lo, hi];       // higher seed spells first, then alternate each pair
+}
+const matchSpeller = () => matchOrder()[S.match.step];
+function playMatch(r, m) {
+  commit(() => { S.match = {r, m, pair: 1, step: 0, first: null}; S.phase = 'match'; S.reveal = null; S.cur = draw(matchTier()); });
+  announce();
+}
+function judgeMatch(ok) {
+  if (S.phase !== 'match' || S.reveal) return;
+  commit(() => {
+    const mt = S.match, [f, s] = matchOrder(), sp = P(mt.step ? s : f);
+    const base = {ok, word: S.cur, emoji: ok ? '✅' : '❌', fx: ok ? 'good' : 'bad'};
+    if (mt.step === 0) {
+      mt.first = ok; mt.step = 1;
+      S.reveal = {...base, title: ok ? `${sp.name} survives` : `${sp.name} misses!`,
+        sub: ok ? `${P(s).name}: spell yours right or go home.` : `${P(s).name}: spell yours right to WIN.`, quip: pick(ok ? GOOD : BAD)};
+      S.cur = draw(matchTier()); return;
+    }
+    let winner = null;
+    if (mt.first && !ok) winner = f; else if (!mt.first && ok) winner = s;
+    if (!winner) {
+      mt.pair++; mt.step = 0; mt.first = null;
+      S.reveal = {...base, title: ok ? 'Both correct. Again!' : 'Both missed. Again!', sub: 'Next pair of words.', quip: ok ? 'Neither of you will be allowed to leave.' : pick(DOUBLE_FAIL)};
+      S.cur = draw(matchTier()); return;
+    }
+    const B = S.bracket, next = B.rounds[mt.r + 1];
+    B.rounds[mt.r][mt.m].w = winner;
+    if (next) {
+      next[Math.floor(mt.m / 2)][mt.m % 2 ? 'b' : 'a'] = winner;
+      S.phase = 'bracket';
+      S.reveal = {...base, fx: 'win', emoji: '🎉', title: `${P(winner).name} ADVANCES!`, sub: `${P(winner === f ? s : f).name} is out.`, quip: 'Into the next round with you.'};
+    } else {
+      B.champ = winner; S.phase = 'champion';
+      S.reveal = {...base, fx: 'champ', emoji: '👑', title: `${P(winner).name} WINS IT ALL`, quip: 'Bow before the bee.'};
+    }
+    S.match = null; S.cur = null;
+  });
+  playFx(S.reveal.fx);
+}
+function bracketStatus(id) {
+  const B = S.bracket; if (!B) return '';
+  if (B.champ === id) return 'champ';
+  if (!(id in B.seed)) return 'dnq';
+  for (const r of B.rounds) for (const m of r) if (m.w && (m.a === id || m.b === id) && m.w !== id) return 'out';
+  return 'alive';
+}
+
+/* ---------- settings ---------- */
+function openWords() { ui.modal = 'words'; render(); }
+function closeModal() { ui.modal = null; render(); }
+function resetGame() {
+  if (!confirm('Start over? All scores get wiped. (Player names and words are kept.)')) return;
+  H = []; S = fresh(S); save(); render();
+}
+function restoreWords() { if (!confirm('Replace all word lists with the defaults?')) return; S.wordsText = {...DEFAULT_WORDS}; save(); render(); }
+function clearUsed() { S.used = {}; save(); render(); toast('All words are available again'); }
+function voiceOptions() {
+  return `<option value="">Default voice</option>` + voices.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === S.settings.voice ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+}
+
+/* ============================== RENDER ============================== */
+function splashView() {
+  return `<div class="splash"><h1><span>🐝</span>THE BEE</h1>
+    <button class="big" onclick="splashNext()">Begin ▶</button></div>`;
+}
+function splashNext() { ui.splash = null; render(); }
+function render() {
+  // reset show/hide toggles whenever a new word comes up
+  const key = JSON.stringify([S.phase, S.round, S.turn, S.gi, S.match?.pair, S.match?.step, S.cur?.w]);
+  if (key !== ui.key) { ui.key = key; ui.peek = ui.def = ui.sent = false; }
+  $('#main').innerHTML = header() + body();
+  $('#side').innerHTML = side();
+  $('#ov').innerHTML = ui.splash ? splashView() : S.reveal ? revealView() : ui.modal ? wordsModal() : '';
+}
+function header() {
+  const R = ROUNDS[S.round - 1]; let chip = '';
+  if (['intro', 'turn', 'pair', 'roundEnd'].includes(S.phase) && R)
+    chip = `<span class="chip">Round ${S.round}/5 · ${R.emoji} ${R.name} · ${R.partner ? '5 / 3 / 0' : R.pts + ' pt' + (R.pts > 1 ? 's' : '')}</span>`;
+  if (['bracket', 'match', 'champion'].includes(S.phase)) chip = `<span class="chip">🏆 The Bracket</span>`;
+  return `<header><div class="logo">🐝 THE BEE</div>${chip}<div class="hbtns">
+    <button onclick="undo()" title="Cmd/Ctrl + Z">↩︎ Undo</button>
+    <button onclick="openWords()">📚 Words & voice</button>
+    <button onclick="resetGame()">⟲ Reset</button></div></header>`;
+}
+function body() {
+  switch (S.phase) {
+    case 'setup': return setupView();
+    case 'intro': return introView();
+    case 'turn': return turnView();
+    case 'pair': return pairView();
+    case 'roundEnd': return roundEndView();
+    case 'bracket': return bracketPage();
+    case 'match': return matchView();
+    case 'champion': return championView();
+  }
+  return '';
+}
+function setupView() {
+  const n = [...new Set(S.playersText.split('\n').map(s => s.trim()).filter(Boolean))].length;
+  return `<div class="setup">
+    <div class="card"><h2>Players</h2>
+      <textarea id="names" placeholder="Alex&#10;Sam&#10;Priya&#10;..." oninput="S.playersText=this.value;save();updateCount()">${esc(S.playersText)}</textarea>
+      <div class="count" id="count">${n} player${n === 1 ? '' : 's'}${n >= 2 ? ` · top ${bracketSize(n)} make the bracket` : ''}</div></div>
+    <div class="card plan"><h2>How it works</h2>
+      <ul class="rules" style="font-size:22px">
+        <li>🐝 <b>5 rounds</b>, each harder than the last</li>
+        <li>➕ Round 1 is worth 1 point, round 2 is worth 2… up to 5</li>
+        <li>🏆 <b>Top 8</b> go to elimination</li></ul>
+    </div></div>
+    <div style="text-align:center;margin-top:26px"><button class="big go" onclick="startGame()">Let's go 🐝</button></div>`;
+}
+function updateCount() {
+  const n = [...new Set(S.playersText.split('\n').map(s => s.trim()).filter(Boolean))].length;
+  $('#count').textContent = `${n} player${n === 1 ? '' : 's'}${n >= 2 ? ` · top ${bracketSize(n)} make the bracket` : ''}`;
+  $('#side').innerHTML = side();
+}
+function introView() {
+  const R = ROUNDS[S.round - 1];
+  const groups = R.partner ? `<div class="groups">${S.groups.map(g => `<span class="grp ${g.length > 2 ? 'trio' : ''}">${g.map(id => esc(P(id).name)).join(' 🤝 ')}</span>`).join('')}</div>
+    <button onclick="reshuffle()">🎲 Reshuffle partners</button>` : '';
+  return `<div class="stage intro"><div class="bigemoji">${R.emoji}</div><div class="progress">Round ${S.round} of 5</div><h1>${R.name}</h1>
+    ${R.special ? '<div class="twist">⚠️ NEW RULES ⚠️</div>' : ''}
+    <ul class="rules" style="${R.special ? 'font-size:32px' : ''}">${R.rules.map(r => `<li>${r}</li>`).join('')}</ul>${groups}
+    <button class="big go" onclick="startRound()">Start round ▶ <kbd>Enter</kbd></button></div>`;
+}
+function wordBox() {
+  return `<div class="wordbox ${ui.peek ? 'peek' : ''}" id="wordbox"><span class="hid">🔒 Word hidden</span><span class="real">${esc(S.cur?.w)}</span></div>
+    ${ui.def ? `<div class="info"><b>📖 Definition</b>${esc(defText())}</div>` : ''}
+    ${ui.sent ? `<div class="info"><b>💬 Sentence</b>${esc(sentText())}</div>` : ''}`;
+}
+function controls() {
+  return `<div class="controls">
+    <button onclick="sayWord()">🔊 Say it <kbd>Space</kbd></button>
+    <button onclick="sayWord(0.25)">🐢 Slowly <kbd>S</kbd></button>
+    <button class="${ui.def ? 'on' : ''}" onclick="sayDef()">📖 ${ui.def ? 'Hide definition' : 'Definition'} <kbd>D</kbd></button>
+    <button class="${ui.sent ? 'on' : ''}" onclick="saySentence()">💬 ${ui.sent ? 'Hide sentence' : 'Sentence'} <kbd>E</kbd></button>
+    <button class="${ui.peek ? 'on' : ''}" onclick="peek()">${ui.peek ? '🙈 Hide word' : '👁 Show word'} <kbd>P</kbd></button>
+    <button onclick="newWord()" title="Swap for a different word (no points change)">🔁 New word</button></div>`;
+}
+const judgeBtns = () => `<div class="judge"><button class="ok" onclick="judge(true)">✅ Correct <kbd>Y</kbd></button><button class="no" onclick="judge(false)">❌ Wrong <kbd>N</kbd></button></div>`;
+function turnView() {
+  const R = ROUNDS[S.round - 1], p = P(S.queue[S.turn]);
+  const up = S.queue.slice(S.turn + 1, S.turn + 4).map(id => esc(P(id).name));
+  return `<div class="stage">
+    <div class="progress">Speller ${S.turn + 1} of ${S.queue.length}</div>
+    <div class="speller">🎤 ${esc(p.name)}</div>
+    ${R.choice && !S.cur ? `<div class="progress" style="font-size:18px">Pick your word</div><div class="judge">
+      <button class="go" onclick="choose('med')">🩺 Med school <kbd>M</kbd></button>
+      <button class="go" onclick="choose('hard')">📚 Normal hard <kbd>H</kbd></button></div>`
+    : `${R.choice ? `<div class="progress">${S.cur.tier === 'med' ? '🩺 Med school word' : '📚 Normal hard word'}</div>` : ''}${wordBox()}${controls()}${judgeBtns()}`}
+    <div class="upnext">${up.length ? 'Up next: ' + up.join(' → ') : 'Last speller of the round!'}</div>
+    <div class="minor"><button onclick="skipPlayer()">⏭ Not here? Move them to the end</button></div></div>`;
+}
+function pairView() {
+  const g = S.groups[S.gi], allMarked = g.every(id => id in S.marks);
+  return `<div class="stage">
+    <div class="progress">Pair ${S.gi + 1} of ${S.groups.length}</div>
+    <div class="speller" style="font-size:clamp(34px,5.5vw,68px)">${g.map(id => esc(P(id).name)).join(' <span style="font-size:.6em">🤝</span> ')}</div>
+    ${wordBox()}${controls()}
+    <div class="marks">${g.map(id => `<div class="mk"><div class="n">${esc(P(id).name)}</div><div class="b">
+      <button class="${S.marks[id] === true ? 'sel-ok' : 'ok'}" onclick="mark(${id},true)">✅ Right</button>
+      <button class="${S.marks[id] === false ? 'sel-no' : 'no'}" onclick="mark(${id},false)">❌ Wrong</button></div></div>`).join('')}</div>
+    <button class="big go" onclick="revealPair()" ${allMarked ? '' : 'disabled'}>🥁 Reveal</button>
+</div>`;
+}
+function roundEndView() {
+  const r = S.round, R = ROUNDS[r - 1];
+  const right = S.players.filter(p => p.sc[r - 1] > 0).length;
+  if (r === 5) return seedingView();
+  const next = r < 5
+    ? `<button class="big go" onclick="nextIntro()">Next: Round ${r + 1} ▶ <kbd>Enter</kbd></button>`
+    : `<p class="muted" style="font-size:18px">Settle ties first: hover a name in the seeding panel and use ▲▼.</p>
+       <button class="big go" onclick="buildBracket()">🔒 Lock seeding & build the bracket 🏆</button>`;
+  return `<div class="stage intro"><div class="bigemoji">${R.emoji}</div><h1>Round ${r} done!</h1>
+    <ul class="rules"><li>${right} of ${S.players.length} got points this round.</li>
+    ${r === 3 ? '<li>Hope your brains are okay after that.</li>' : ''}${r === 5 ? '<li>Friendships may or may not have survived.</li>' : ''}</ul>${next}</div>`;
+}
+function seedingView() {
+  const list = seeded(), size = bracketSize(list.length);
+  let rows = '';
+  list.forEach((p, i) => {
+    const t = total(p);
+    const up = i > 0 && total(list[i - 1]) === t, dn = i < list.length - 1 && total(list[i + 1]) === t;
+    rows += `<div class="srow ${up || dn ? 'tied' : ''} ${i >= size ? 'below' : ''}">
+      <span class="srank">${i + 1}</span><span class="sname">${esc(p.name)}${up || dn ? '<span class="tie">TIE</span>' : ''}</span>
+      <span class="stot">${t} pts</span>
+      <span class="sbtns"><button ${up ? '' : 'disabled'} onclick="moveTie(${p.id},-1)" title="Move up">▲</button><button ${dn ? '' : 'disabled'} onclick="moveTie(${p.id},1)" title="Move down">▼</button></span></div>`;
+    if (i === size - 1 && list.length > size) rows += `<div class="cut" style="color:var(--ink);border-color:var(--ink)">✂︎ bracket cutoff ✂︎</div>`;
+  });
+  return `<div class="stage" style="justify-content:flex-start"><h1 style="margin:4px 0 0;font-size:48px">🏁 Final seeding</h1>
+    <p class="muted" style="margin:0;font-size:18px">Tied players can be swapped with ▲▼. Top ${size} go to the bracket.</p>
+    <button class="go" style="font-size:20px;padding:10px 22px" onclick="buildBracket()">🔒 Lock seeding & start the knockouts 🏆</button>
+    <div class="seedlist">${rows}</div></div>`;
+}
+function bracketView() {
+  const B = S.bracket, n = B.rounds.length, label = i => ['Final', 'Semifinals', 'Quarterfinals'][n - 1 - i] || `Round ${i + 1}`;
+  let first = null;
+  B.rounds.forEach((r, ri) => r.forEach((m, mi) => { if (!first && m.a && m.b && !m.w) first = `${ri},${mi}`; }));
+  const slot = (id, m) => {
+    if (!id) return `<div class="slot tbd"><span class="seed"></span>TBD</div>`;
+    const cls = m.w ? (m.w === id ? 'win' : 'lose') : '';
+    return `<div class="slot ${cls}"><span class="seed">${B.seed[id]}</span>${esc(P(id).name)}</div>`;
+  };
+  const card = (m, ri, mi) => {
+    const ready = m.a && m.b && !m.w, isFirst = first === `${ri},${mi}`;
+    return `<div class="match ${isFirst && S.phase === 'bracket' ? 'next' : ''}">${slot(m.a, m)}${slot(m.b, m)}${ready && S.phase === 'bracket' ? `<button class="go play" onclick="playMatch(${ri},${mi})">▶ Play</button>` : ''}</div>`;
+  };
+  return `<div class="bracket">${B.rounds.map((r, ri) => `<div class="bcol"><h3>${label(ri)}</h3>${r.map((m, mi) => card(m, ri, mi)).join('')}</div>`).join('')}
+    ${B.champ ? `<div class="bcol"><h3>Champion</h3><div class="match champ">👑 ${esc(P(B.champ).name)}</div></div>` : ''}</div>`;
+}
+function bracketPage() {
+  return `<div class="stage" style="justify-content:flex-start;gap:12px"><h1 style="margin:6px 0 0;font-size:48px">🏆 The Bracket</h1>
+    <p class="muted" style="margin:0;font-size:18px">Alternating words. Miss, and your opponent spells theirs right? You're out. Both miss or both nail it? Next pair.</p>
+    ${bracketView()}</div>`;
+}
+function matchView() {
+  const mt = S.match, B = S.bracket, M = B.rounds[mt.r][mt.m], [f, s] = matchOrder(), sp = matchSpeller();
+  const n = B.rounds.length, label = ['Final', 'Semifinal', 'Quarterfinal'][n - 1 - mt.r] || 'Match';
+  const pc = id => `<div class="pcard ${id === sp ? 'on' : ''}"><small>Seed ${B.seed[id]}</small>${esc(P(id).name)}</div>`;
+  let ctx = '';
+  if (mt.step === 1) ctx = mt.first
+    ? `<div class="ctx">${esc(P(f).name)} got theirs. ${esc(P(s).name)} must match it or go home.</div>`
+    : `<div class="ctx danger">${esc(P(f).name)} missed! ${esc(P(s).name)} spells this right to WIN.</div>`;
+  return `<div class="stage">
+    <div class="progress">${label}${mt.r === n - 1 ? ' 🔥' : ''} · word pair #${mt.pair}</div>
+    <div class="vs">${pc(M.a)}<span class="vsx">VS</span>${pc(M.b)}</div>
+    <div class="speller" style="font-size:clamp(32px,5vw,60px)">🎤 ${esc(P(sp).name)}</div>
+    ${ctx}${wordBox()}${controls()}${judgeBtns()}</div>`;
+}
+function championView() {
+  return `<div class="stage"><div class="crown">👑</div><div class="progress">Your BEE champion</div>
+    <div class="champname">${esc(P(S.bracket.champ).name)}</div>${bracketView()}
+    <button onclick="playFx('champ')">🎉 Confetti again</button></div>`;
+}
+function side() {
+  if (!S.players.length) {
+    const n = S.playersText.split('\n').map(s => s.trim()).filter(Boolean);
+    return `<div class="side-h"><h2>Seeding</h2></div>${n.length ? n.map((x, i) => `<div class="row"><span class="rank">${i + 1}</span><span class="nm">${esc(x)}</span><span></span><span class="tot">0</span></div>`).join('') : '<div class="empty">Add players to get started.</div>'}`;
+  }
+  const list = seeded(), size = S.bracket?.size ?? bracketSize(list.length), locked = !!S.bracket, active = new Set(speakerIds());
+  let html = `<div class="side-h"><h2>Seeding</h2><span style="color:#bdb39a;font-size:13px">${locked ? '🔒 locked' : 'R1 · R2 · R3 · R4 · R5'}</span></div>
+    <div class="side-sub">${locked ? 'Bracket in progress' : `Top ${size} make the bracket · hover a name to fix points`}</div>`;
+  list.forEach((p, i) => {
+    const t = total(p);
+    const st = bracketStatus(p.id);
+    const chips = p.sc.map(v => v === null ? '<i class="c pend">·</i>' : v > 0 ? `<i class="c ok">${v}</i>` : '<i class="c no">✗</i>').join('');
+    const tools = locked ? '' : `<div class="tools"><button onclick="adjust(${p.id},-1)" title="-1 point">−1</button><button onclick="adjust(${p.id},1)" title="+1 point">+1</button></div>`;
+    html += `<div class="row ${active.has(p.id) ? 'active' : ''} ${st === 'out' || st === 'dnq' ? st : ''} ${st === 'champ' ? 'champ' : ''}">
+      <span class="rank">${st === 'champ' ? '👑' : i + 1}</span>
+      <span class="nm">${esc(p.name)}</span>
+      <span class="chips">${chips}${p.adj ? `<span class="adj">${p.adj > 0 ? '+' : ''}${p.adj}</span>` : ''}</span>
+      <span class="tot">${t}</span>${tools}</div>`;
+    if (i === size - 1 && list.length > size) html += `<div class="cut">✂︎ bracket cutoff ✂︎</div>`;
+  });
+  return html;
+}
+function revealView() {
+  const r = S.reveal, w = r.word?.w || '';
+  const tiles = w.split('').map((c, i) => `<span class="tile ${c === ' ' ? 'sp' : ''}" style="animation-delay:${0.25 + i * 0.05}s">${esc(c)}</span>`).join('');
+  return `<div class="overlay"><div class="reveal ${r.ok ? 'good' : 'bad'}">
+    <div class="r-emoji">${r.emoji}</div><div class="r-title">${esc(r.title)}</div>${r.sub ? `<div class="r-sub">${esc(r.sub)}</div>` : ''}
+    <div class="tiles ${w.length > 14 ? 'sm' : ''}">${tiles}</div>
+    ${r.word?.d ? `<div class="r-def">${esc(r.word.d)}</div>` : ''}
+    ${r.lines ? `<div class="r-lines">${r.lines.map(l => `<span class="r-line">${l.ok ? '✅' : '❌'} ${esc(l.name)} ${l.pts ? '+' + l.pts : '0'}</span>`).join('')}</div>` : ''}
+    <div class="r-quip">${esc(r.quip)}</div>
+    <div class="r-btns"><button onclick="spellOut()">🔤 Spell it out loud</button><button class="go big" style="font-size:22px;padding:12px 26px" onclick="closeReveal()">Next → <kbd>Enter</kbd></button></div>
+  </div></div>`;
+}
+function wordsModal() {
+  const tiers = Object.keys(TIER_NAMES).map(t => {
+    const all = wordsOf(t), used = (S.used[t] || []).length;
+    return `<div><h3>${TIER_NAMES[t]} <span class="muted" style="font-weight:600">· ${all.length} words${used ? `, ${used} used` : ''}</span></h3>
+      <textarea spellcheck="false" oninput="S.wordsText['${t}']=this.value;save()">${esc(S.wordsText[t])}</textarea></div>`;
+  }).join('');
+  return `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>📚 Words & voice</h2>
+    <div class="voice">Voice <select id="voiceSel" onchange="S.settings.voice=this.value;save()">${voiceOptions()}</select>
+      Speed <input type="range" min="0.5" max="1.3" step="0.05" value="${S.settings.rate}" oninput="S.settings.rate=+this.value;save()">
+      <button onclick="speak('Your word is: onomatopoeia. Onomatopoeia.')">🔊 Test</button></div>
+    <p class="muted">One per line: <code>word | definition | sentence</code>. Definition and sentence are optional. Words already used this game won't come up again.</p>
+    <div class="tiers">${tiers}</div>
+    <div class="mbtns"><button onclick="restoreWords()">Restore default words</button><button onclick="clearUsed()">Allow used words again</button><button class="go" onclick="closeModal()">Done</button></div>
+  </div></div>`;
+}
+function peek() { if (!S.cur) return; ui.peek = !ui.peek; render(); }
+
+/* ============================== KEYS ============================== */
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, select')) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
+  if (ui.splash) { if (e.key === 'Enter') { e.preventDefault(); splashNext(); } return; }
+  if (ui.modal) { if (e.key === 'Escape') closeModal(); return; }
+  if (S.reveal) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeReveal(); } return; }
+  if (e.key === 'Enter') {
+    if (S.phase === 'intro') { e.preventDefault(); return startRound(); }
+    if (S.phase === 'roundEnd' && S.round < 5) { e.preventDefault(); return nextIntro(); }
+  }
+  if (!['turn', 'pair', 'match'].includes(S.phase) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); sayWord(); }
+  else if (k === 's') sayWord(0.25);
+  else if (k === 'd') sayDef();
+  else if (k === 'e') saySentence();
+  else if (k === 'p') { if (!e.repeat) peek(); }
+  else if (k === 'y') judge(true);
+  else if (k === 'n') judge(false);
+  else if (k === 'm') choose('med');
+  else if (k === 'h') choose('hard');
+});
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); });
+
+if (S.reveal) S.reveal = null;    // don't reopen a stale reveal on reload
+render();
+</script>
+</body>
+</html>
